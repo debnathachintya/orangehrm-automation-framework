@@ -9,14 +9,22 @@ import java.util.Properties;
 
 public class ConfigReader {
     private final Properties properties;
+    private static ConfigReader instance;
 
-    public ConfigReader() {
+    private ConfigReader() {
         properties = new Properties();
         try (FileInputStream fis = new FileInputStream(FrameworkConstants.CONFIG_FILE_PATH)) {
             properties.load(fis);
         } catch (IOException e) {
             throw new ConfigurationException("unable to load configuration file.", e);
         }
+    }
+
+    public static ConfigReader getInstance() {
+        if(instance == null) {
+            instance = new ConfigReader();
+        }
+        return instance;
     }
 
     public String getBrowser() {
@@ -37,7 +45,7 @@ public class ConfigReader {
 
     public String getProperty(String key) {
         String value =  properties.getProperty(key);
-        if(value == null || value.trim().isEmpty()) {
+        if(value == null || value.isBlank()) {
             throw new ConfigurationException(key + " not found in config.properties");
         }
         return value;

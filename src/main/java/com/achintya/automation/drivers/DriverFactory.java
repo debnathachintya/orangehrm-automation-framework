@@ -1,6 +1,7 @@
 package com.achintya.automation.drivers;
 
 import com.achintya.automation.config.ConfigReader;
+import com.achintya.automation.enums.BrowserType;
 import org.openqa.selenium.WebDriver;
 
 public class DriverFactory {

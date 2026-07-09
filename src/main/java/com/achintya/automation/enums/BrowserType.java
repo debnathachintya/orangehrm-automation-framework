@@ -1,4 +1,4 @@
-package com.achintya.automation.drivers;
+package com.achintya.automation.enums;
 
 public enum BrowserType {
     CHROME,

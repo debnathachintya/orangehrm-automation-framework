@@ -1,4 +1,4 @@
-package com.achintya.tests.base;
+package com.achintya.tests;
 
 import com.achintya.automation.base.BaseTest;
 import com.achintya.automation.config.ConfigReader;

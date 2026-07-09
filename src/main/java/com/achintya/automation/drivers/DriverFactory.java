@@ -10,8 +10,10 @@ public class DriverFactory {
         ConfigReader config = ConfigReader.getInstance();
         String browserName = config.getBrowser();
         BrowserType browserType = BrowserType.valueOf(browserName.toUpperCase());
-        BrowserFactory factory = new BrowserFactory();
-        driver = factory.createDriver(browserType);
+        BrowserFactory browserFactory = new BrowserFactory();
+        driver = browserFactory.createDriver(browserType);
+        driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
     }
 
     public WebDriver getDriver() {

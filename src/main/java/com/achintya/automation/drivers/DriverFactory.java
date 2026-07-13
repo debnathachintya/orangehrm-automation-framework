@@ -14,7 +14,7 @@ public class DriverFactory {
         WebDriver driver = browserFactory.createDriver(browserType);
         DriverManager.setDriver(driver);
         DriverManager.getDriver().manage().window().maximize();
-        DriverManager.getDriver().manage().deleteAllCookies();
+        //DriverManager.getDriver().manage().deleteAllCookies();
     }
 
     public void quitDriver() {

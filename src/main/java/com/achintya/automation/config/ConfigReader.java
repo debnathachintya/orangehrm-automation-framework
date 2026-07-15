@@ -43,7 +43,7 @@ public class ConfigReader {
         return getProperty("password");
     }
 
-    public long getProperty(String key) {
+    public String getProperty(String key) {
         String value =  properties.getProperty(key);
         if(value == null || value.isBlank()) {
             throw new ConfigurationException(key + " not found in config.properties");

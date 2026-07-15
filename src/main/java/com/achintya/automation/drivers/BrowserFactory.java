@@ -11,13 +11,10 @@ public class BrowserFactory {
     public WebDriver createDriver(BrowserType browserType) {
         switch (browserType) {
             case CHROME:
-                WebDriverManager.chromedriver().setup();
                 return new ChromeDriver();
             case EDGE:
-                WebDriverManager.edgedriver().setup();
                 return new EdgeDriver();
             case FIREFOX:
-                WebDriverManager.firefoxdriver().setup();
                 return new FirefoxDriver();
             default:
                 throw new IllegalArgumentException("Unsupported Browser: "+browserType);

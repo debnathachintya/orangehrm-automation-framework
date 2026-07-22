@@ -20,5 +20,8 @@ public class LoginTest extends BaseTest {
         );
 
         Assert.assertTrue(dashboard.isDashboardDisplayed());
+
+        loginPage = dashboard.logout();
+        Assert.assertTrue(driver.getCurrentUrl().contains("login"));
     }
 }

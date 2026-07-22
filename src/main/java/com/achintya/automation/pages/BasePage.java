@@ -1,5 +1,6 @@
 package com.achintya.automation.pages;
 
+import com.achintya.automation.utilities.ActionsUtility;
 import com.achintya.automation.utilities.WaitUtility;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -8,10 +9,12 @@ import org.openqa.selenium.WebElement;
 public class BasePage {
     protected final WebDriver driver;
     protected final WaitUtility waitUtility;
+    protected final ActionsUtility actionsUtility;
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
         this.waitUtility = new WaitUtility(driver);
+        this.actionsUtility = new ActionsUtility(driver);
     }
 
     public void click(By locator) {
@@ -43,5 +46,21 @@ public class BasePage {
 
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
+    }
+
+    protected void hover(WebElement element) {
+        actionsUtility.moveToElement(element);
+    }
+
+    protected void doubleClick(WebElement element) {
+        actionsUtility.doubleClick(element);
+    }
+
+    protected void rightClick(WebElement element) {
+        actionsUtility.rightClick(element);
+    }
+
+    protected void dragAndDrop(WebElement source, WebElement target) {
+        actionsUtility.dragAndDrop(source, target);
     }
 }

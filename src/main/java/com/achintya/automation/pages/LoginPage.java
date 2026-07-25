@@ -32,4 +32,8 @@ public class LoginPage extends BasePage {
                 .enterPassword(password)
                 .clickLogin();
     }
+
+    public boolean isLoginPageDisplayed() {
+        return isDisplayed(loginButton);
+    }
 }

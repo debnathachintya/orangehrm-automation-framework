@@ -19,9 +19,9 @@ public class LoginTest extends BaseTest {
                 ConfigReader.getInstance().getPassword()
         );
 
-        Assert.assertTrue(dashboard.isDashboardDisplayed());
+        Assert.assertTrue(dashboard.isDashboardDisplayed(), "Dashboard page should be displayed after successful login.");
 
         loginPage = dashboard.logout();
-        Assert.assertTrue(driver.getCurrentUrl().contains("login"));
+        Assert.assertTrue(loginPage.isLoginPageDisplayed(), "Login page should be displayed after logout.");
     }
 }

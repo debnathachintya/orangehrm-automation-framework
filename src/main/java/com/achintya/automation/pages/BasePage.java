@@ -1,6 +1,7 @@
 package com.achintya.automation.pages;
 
 import com.achintya.automation.utilities.ActionsUtility;
+import com.achintya.automation.utilities.DropdownUtility;
 import com.achintya.automation.utilities.JavaScriptUtility;
 import com.achintya.automation.utilities.WaitUtility;
 import org.openqa.selenium.By;
@@ -12,12 +13,14 @@ public class BasePage {
     protected final WaitUtility waitUtility;
     protected final ActionsUtility actionsUtility;
     protected final JavaScriptUtility javaScriptUtility;
+    protected final DropdownUtility dropdownUtility;
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
         this.waitUtility = new WaitUtility(driver);
         this.actionsUtility = new ActionsUtility(driver);
         this.javaScriptUtility = new JavaScriptUtility(driver);
+        this.dropdownUtility = new DropdownUtility();
     }
 
     public void click(By locator) {
@@ -81,5 +84,25 @@ public class BasePage {
 
     protected void setValue(WebElement element, String value) {
         javaScriptUtility.setValue(element, value);
+    }
+
+    protected void selectByVisibleText(WebElement element, String text) {
+        dropdownUtility.selectByVisibleText(element, text);
+    }
+
+    protected void selectByValue(WebElement element, String value) {
+        dropdownUtility.selectByValue(element, value);
+    }
+
+    protected void selectByIndex(WebElement element, int index) {
+        dropdownUtility.selectByIndex(element, index);
+    }
+
+    protected String getSelectedOption(WebElement element) {
+        return dropdownUtility.getSelectedOption(element);
+    }
+
+    protected boolean isMultiple(WebElement element) {
+        return dropdownUtility.isMultiple(element);
     }
 }
